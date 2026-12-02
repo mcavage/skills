@@ -8,17 +8,17 @@ This is not automatic compaction or recovery of a dead parent session.
 
 Keep the product/architecture contract fixed. Save the complete review (with observed
 model identity), reviewed candidate inventory/diff, and existing check evidence as
-immutable local artifacts. In `.pi-agent/deliver/<slug>/repair-spec.json`, write:
+immutable local artifacts. In `.scratch/deliver/<slug>/repair-spec.json`, write:
 
 ```json
 {
   "task": "Fix F-1 through the real caller; preserve the contract and unrelated work. Run the affected checks. Return changed paths, finding dispositions, evidence paths and remaining blockers.",
   "findings": [{"id": "F-1", "text": "Concrete failure scenario and source location from the independent review."}],
   "references": {
-    "contract": ".pi-agent/deliver/<slug>/contract.md",
-    "review": ".pi-agent/deliver/<slug>/review-1.json",
-    "candidate": ".pi-agent/deliver/<slug>/candidate-1.json",
-    "evidence": ".pi-agent/deliver/<slug>/evidence-1.json"
+    "contract": ".scratch/deliver/<slug>/contract.md",
+    "review": ".scratch/deliver/<slug>/review-1.json",
+    "candidate": ".scratch/deliver/<slug>/candidate-1.json",
+    "evidence": ".scratch/deliver/<slug>/evidence-1.json"
   },
   "ignoredShipping": []
 }
@@ -26,7 +26,7 @@ immutable local artifacts. In `.pi-agent/deliver/<slug>/repair-spec.json`, write
 
 Use actual repository-relative paths. Explicitly list ignored shipping inputs;
 tracked and ordinary untracked files are included automatically. Do not put shipping
-files in `.pi-agent/`. The helper supports regular files, symlinks and deletions;
+files in `.scratch/`. The helper supports regular files, symlinks and deletions;
 submodules or unsupported file types block instead of being silently omitted.
 
 Resolve `scripts/repair-packet.mjs` relative to this deliver skill directory. From
@@ -39,7 +39,7 @@ independent scope while retaining the complete review and every finding disposit
 Scan exact outgoing packet and original referenced bytes with the existing local
 secret boundary. The helper is not a secret scanner. Run `node <skill-dir>/scripts/repair-packet.mjs
 dispatch <packet>` to obtain the two work orders in its `chain` array. Run them as
-plain sequential marsh child jobs (see `marsh-orchestration`): `engineer` repairs and
+plain sequential marsh child jobs (see `marsh`): `engineer` repairs and
 verifies, then `review` independently checks the delta in another fresh context. Give
 each child its role prompt and `task`, in its `cwd`, with an explicit `--model`; no
 model is selected by this helper. If a different implementation role is

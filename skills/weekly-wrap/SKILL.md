@@ -3,11 +3,6 @@ name: weekly-wrap
 description: Friday synthesis and weekly retro that pulls the week's meetings, chat, calendar, and git activity, scores priority progress, surfaces blockers, and builds a concise wrap doc. Use for "weekly wrap".
 ---
 
-> **Runtime:** this Kit uses marsh, not the legacy Pix launcher or subagent
-> API. Load `marsh-orchestration` for executable delegation/composition forms.
-> Historical task/chain/repair-packet outputs describe work orders only; do not
-> invoke old Pix lifecycle commands or assume memory/business MCP is installed.
-
 # weekly-wrap
 
 Friday synthesis: what moved, what stalled, what needs attention next week.
@@ -15,19 +10,18 @@ Friday synthesis: what moved, what stalled, what needs attention next week.
 ## Capabilities (check availability, fall back gracefully)
 
 This skill names **capabilities**, not vendors. Resolve each through
-`capability-routing`, which reads `capabilities.json` and either pulls from the
+available MCP tools, which reads `capabilities.json` and either pulls from the
 wired provider(s) or tells you it is `none`. Run available pulls in parallel. A
 capability resolving to `none` means degrade to web/files and flag the gap: say
 plainly "no <capability> available, using <fallback>". Never fail silently.
 
-`gworkspace`, `chat`, `calls`, and `crm` are private capabilities — in the default
-public profile they resolve to `none`, so most runs take the degraded path
-(git + the user's files) unless the user wires them. `github` is always
+Calendar, chat, call notes, and CRM are optional private tools — without them,
+`weekly-wrap` degrades cleanly to git history and user notes. `github` is always
 available.
 
-**Full path (all capabilities wired):**
+**Full path (all tools wired):**
 
-- **gworkspace**: meetings for the past 7 days + next 7 days preview
+- **calendar**: meetings for the past 7 days + next 7 days preview
 - **chat**: search threads from this week on priorities and blockers
 - **calls**: decisions and action items from this week's recorded meetings
 - **crm**: deal movement, customer activity, pipeline changes
@@ -42,7 +36,7 @@ available.
 
 ## Step 1: pull the week's activity
 
-Resolve each capability through `capability-routing`. Where a pull spans 2+
+Resolve each capability through available MCP tools. Where a pull spans 2+
 systems or needs a join (calls plus crm movement plus calendar), batch the
 independent pulls rather than serializing them.
 
@@ -57,7 +51,7 @@ Summarize: total commits, features shipped, PRs merged, repos touched, shipping 
 
 **calls:** fan out across all wired call sources, merge, and pull decisions and action items from the past 7 days.
 
-**gworkspace:** what's coming next week that needs prep (calendar).
+**calendar:** what's coming next week that needs prep.
 
 **chat:** threads on active priorities, anything flagged as a blocker.
 

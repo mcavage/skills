@@ -4,9 +4,8 @@ description: Check repository code health with tests, types, lint, dead code, an
 ---
 # repo-healthcheck
 
-Check the current repository independently of Pix harness health. Do not run
+Check the current repository's code health directly. Do not run
 inference, account, memory, or agent smoke tests as part of this skill.
-
 
 Run every detectable quality check, score it, compare to history, emit a compact
 dashboard with the highest-impact fixes first.

@@ -1,17 +1,30 @@
 # Verification details
 
+## Iron law: no completion claim without fresh evidence
+
+Before claiming any status, identify the command that proves it, run it fresh and in full, read the whole output (exit code, failure count, actual result), and cite only what the output supports:
+
+| Claim | Proof | Not proof |
+|---|---|---|
+| tests pass | test command, 0 failures | "should pass", an earlier run |
+| build works | build exits 0 | the linter passed |
+| bug fixed | the original symptom's test now passes | the code changed |
+| regression test works | fails without the fix, passes with it | it passed once |
+| a subagent finished | the diff/output shows it | the agent reported "done" |
+| requirements met | line-by-line against the spec | the tests are green |
+
 ## Candidate and checks
 
 Use the shipped `scripts/capture-evidence.mjs` beside this skill for local Git
 checks instead of writing a new recorder. Run it from the candidate repository
-with a small JSON spec and a fresh output directory under `.pi-agent/`:
+with a small JSON spec and a fresh output directory under `.scratch/`:
 
 ```json
-{"contract":".pi-agent/deliver/example/contract.md","criteria":["AC-1"],"command":["npm","test"],"environment":"declared Node/toolchain and profile identity, no secrets","inputs":["package-lock.json"],"ignoredShipping":[]}
+{"contract":".scratch/deliver/example/contract.md","criteria":["AC-1"],"command":["npm","test"],"environment":"declared Node/toolchain and profile identity, no secrets","inputs":["package-lock.json"],"ignoredShipping":[]}
 ```
 
 ```sh
-node /path/to/deliver/scripts/capture-evidence.mjs check-spec.json .pi-agent/deliver/example/checks/test-1
+node /path/to/deliver/scripts/capture-evidence.mjs check-spec.json .scratch/deliver/example/checks/test-1
 ```
 
 The recorder uses the repair helper's SHA-256 candidate identity: HEAD, staged
@@ -19,7 +32,7 @@ binary diff, and a sorted manifest of tracked/untracked working bytes, deletions
 modes and symlink targets. Staged and unstaged binary diffs are thereby covered
 (the unstaged state is represented by final content). It includes untracked shipping files
 and explicitly listed ignored shipping files. The manifest records paths, types,
-modes, symlink targets, and content bytes via their hashes. `.pi-agent/` is excluded.
+modes, symlink targets, and content bytes via their hashes. `.scratch/` is excluded.
 Keep generated build outputs ignored unless they ship; list ignored shipping inputs
 explicitly. Base/head SHAs and the complete release diff still belong in the review
 packet; this command does not infer a release base, scan secrets or dispatch agents.
@@ -55,7 +68,6 @@ This evidence-reuse rule governs delivery across turns as well as between gates.
 Keep baseline-red failures explicit: no new failures, affected/new checks pass,
 and the known failure set is unchanged or reduced. Never report that as all green.
 
-
 ## Product journeys
 
 For UI work, use an isolated browser profile against the actual candidate before
@@ -85,7 +97,7 @@ and reviewer disposition for the current candidate. Never prewrite a passing
 verification claim while scaffolding a product. A missing, interrupted or truncated
 result is pending/blocked; retain partial work without declaring release complete.
 
-At framing, write `.pi-agent/deliver/<slug>/status.json`; update after each stage.
+At framing, write `.scratch/deliver/<slug>/status.json`; update after each stage.
 Keep contracts and logs nearby, referenced rather than copied into every record.
 This is a minimal schema; arrays hold real records, not invented zero-cost results:
 
@@ -114,7 +126,7 @@ This is a minimal schema; arrays hold real records, not invented zero-cost resul
 
 Reference the existing job output rather than retyping its metadata. Child usage and
 model metadata come from the child's `--mode json` output; job structure and exit
-come from `marsh results` (see `marsh-orchestration`); record timing you observe. Retain references for single,
+come from `marsh results` (see `marsh`); record timing you observe. Retain references for single,
 fanout/split and sequential calls, including failures/retries. Do not infer duration from log order.
 Use the existing usage/cost accounting; there is no separate rate table.
 

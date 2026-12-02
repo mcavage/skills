@@ -36,7 +36,7 @@ while its checks are queued or running.
    hit. **Prefer a test over vigilance:** where the surface is enumerable (a verb
    table, a config-key list), add or extend an anti-drift test that fails when
    code and docs diverge (see `conventions` → "Docs travel with code"; e.g.
-   pix's `man_test.go` gates every verb AND every config key). If you had to
+   a CLI help/man-page consistency test gating every verb AND every config key). If you had to
    fix drift by hand and no such test exists, add one now so it can't recur.
 8. **Version + changelog.** Follow the repository release owner. Do not manually
    bump versions or generated changelogs when CI owns them. Add authored release

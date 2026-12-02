@@ -3,11 +3,6 @@ name: architecture-audit
 description: Full-spectrum architecture audit with system mapping, domain/API review, semantic-diff checks, crew findings, and a ship recommendation. Use before GA, open source, or a major refactor.
 ---
 
-> **Runtime:** this Kit uses marsh, not the legacy Pix launcher or subagent
-> API. Load `marsh-orchestration` for executable delegation/composition forms.
-> Historical task/chain/repair-packet outputs describe work orders only; do not
-> invoke old Pix lifecycle commands or assume memory/business MCP is installed.
-
 # architecture-audit
 
 Use this for a repository, service, or unusually large PR where ordinary diff
@@ -38,7 +33,7 @@ claims, then recommend a sequenced program of work.
 
 ## State and scope
 
-For a long audit, write artifacts under `.pi-agent/audit/<slug>/`:
+For a long audit, write artifacts under `.scratch/audit/<slug>/`:
 
 - `scope.md`: target, base revision, exclusions, context, commands.
 - `system-map.md`: Phase 1 evidence.
@@ -87,7 +82,7 @@ set is:
   exports, globals, dependency edges, and process exits.
 
 Parallelize independent passes in one `marsh fanout ... | marsh collect` (see
-`marsh-orchestration`); do not serialize roles
+`marsh`); do not serialize roles
 that inspect the same tree read-only. Run the cross-vendor `review` pass only
 after the parent has formed a preliminary consensus, so it has claims to refute.
 

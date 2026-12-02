@@ -50,7 +50,7 @@ should answer a question a decision-maker actually has.
 ## Output format
 
 Deliver the brief as a markdown document. If the user has an existing doc to
-update, patch it in place. Offer to turn the brief into a `build` story if a
+update, patch it in place. Offer to turn the brief into a `deliver` story if a
 feature response is implied.
 
 ## Iron laws

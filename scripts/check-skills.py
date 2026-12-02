@@ -9,6 +9,12 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+STALE_MARKERS = (
+    "legacy Pix launcher",
+    "marsh-orchestration",
+    "pix.yaml",
+    "capability-routing",
+)
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
@@ -65,6 +71,11 @@ def main() -> int:
         if name in seen_names:
             errors.append(f"duplicate skill name: {name}")
         seen_names.add(name)
+        for md in sorted(folder.rglob("*.md")):
+            body = md.read_text(encoding="utf-8")
+            for marker in STALE_MARKERS:
+                if marker in body:
+                    errors.append(f"{md.relative_to(ROOT)}: contains stale reference {marker!r}")
 
     if errors:
         for err in errors:

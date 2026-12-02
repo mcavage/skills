@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: Adaptive delivery with a small implementation loop, executable proof, and one independent review. Use for "cook and deliver" or "full send".
+description: Adaptive implementation and delivery loop — build an agreed feature or fix with one accountable owner, TDD, executable verification, and independent review. Use for "build X", "implement this", "cook and deliver", or "full send".
 ---
 # deliver
 
@@ -12,18 +12,24 @@ separate PM and specialist invocations are conditional.
 
 For a new product or material feature, first load
 [product-agreement.md](references/product-agreement.md). Reuse the approved
-PR/FAQ and PRD when provided. Reuse existing approval; brainstorming alone is not approval to code.
+PR/FAQ and PRD when provided (e.g. from `plan`). A clear approved proposal plus
+"build it" is sufficient authorization; brainstorming alone is not approval to code.
 
 Read repository instructions, then locate the real caller with a targeted symbol
-search. Bound search output; read relevant ranges and tests. Do not preload `plan`, `build`, `ship`, `delegation-guide`, or all the references
-below. `deliver` overrides their unconditional crew, authorship, and review-count rules, but never suppresses product agreement.
+search. Bound search output; read relevant ranges and tests. Do not preload `plan`
+or all references below; load only what applies:
+- [conventions.md](references/conventions.md) — scratch layout, docs-with-code, secrets
+- [git.md](references/git.md) — branch, worktree-first, and `gh` rules
+- [tdd.md](references/tdd.md) — red/green/refactor discipline
+- [verification.md](references/verification.md) — candidate-bound proof and UI/CLI journeys
+- [review.md](references/review.md) — independent review protocol
 
-Keep scratch in `.pi-agent/` or `/tmp/`; preserve user work in an isolated branch
-or worktree. Never force-push or rewrite shared history. Update affected docs; write concise, factual reports.
+Keep scratch out of tracked source trees (`/tmp/` or a gitignored scratch dir);
+preserve user work in an isolated branch or worktree. Never force-push or rewrite
+shared history. Update affected docs; write concise, factual reports.
 Repository safety rules and explicit user scope still apply.
 
-Before code, write a short contract at `.pi-agent/deliver/<slug>/contract.md`
-and a minimal `status.json` beside it. The contract contains:
+Before code, write a short contract in your scratch dir (`contract.md` + minimal `status.json`):
 - User, situation, and real entry point; observable success and error.
 - Criterion IDs, unchanged behavior, and executable checks.
 - Unresolved questions and required evidence.

@@ -41,4 +41,4 @@ Before shipping any new UI surface, run through each element:
 
 ## Working with other skills
 
-Run `design-review` after applying copy changes to catch visual regressions from text length shifts. Use `qa` to verify all copy changes appear correctly at every state (loading, error, empty, success). If copy decisions expose product questions ("what IS the consequence of this action?"), escalate to `build` before writing.
+Run `design-review` after applying copy changes to catch visual regressions from text length shifts. Use `qa` to verify all copy changes appear correctly at every state (loading, error, empty, success). If copy decisions expose product questions ("what IS the consequence of this action?"), escalate to `deliver` before writing.

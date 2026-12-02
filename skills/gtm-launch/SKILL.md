@@ -3,11 +3,6 @@ name: gtm-launch
 description: Take a built thing to a launched thing with the crew (positioning, competitive intel, content, enablement, campaign plan, launch readiness, gated at positioning). Use for "launch this feature".
 ---
 
-> **Runtime:** this Kit uses marsh, not the legacy Pix launcher or subagent
-> API. Load `marsh-orchestration` for executable delegation/composition forms.
-> Historical task/chain/repair-packet outputs describe work orders only; do not
-> invoke old Pix lifecycle commands or assume memory/business MCP is installed.
-
 # gtm-launch
 
 Turn a built feature into a launch you can run. One user gate (positioning),
@@ -31,13 +26,13 @@ stops the pipeline is the positioning gate.
 
 ## Disk discipline
 
-All state on disk, not in context. Working dir: `.pi-agent/gtm/<launch-slug>/`.
+All state on disk, not in context. Working dir: `.scratch/gtm/<launch-slug>/`.
 On start, look for `status.json`: if present, resume from the current stage;
 else create the dir and write `status.json` with every stage `pending`, updated
 on each transition. Never tell a child job to "read the positioning brief" —
 paste the relevant section inline. Each child job gets a fresh context with only
 what its stage needs. This skill names **capabilities**, not vendors: resolve
-each through `capability-routing` (reads `capabilities.json`, pulls from wired
+each through available MCP tools (reads `capabilities.json`, pulls from wired
 providers or tells you it is `none`; `none` = degrade to web/files and flag the
 gap out loud, never fabricate).
 
@@ -67,9 +62,9 @@ gap out loud, never fabricate).
 
 1. Check for `status.json`. If present, this is a resume.
 2. **Gather inputs.** From `plan`: read the PR/FAQ, PRD, and discovery artifacts
-   from `.pi-agent/plan/<feature-slug>/`. Standalone: gather context from the
+   from `.scratch/plan/<feature-slug>/`. Standalone: gather context from the
    user's brief.
-3. **Resolve data capabilities** through `capability-routing`. Pull **crm**
+3. **Resolve data capabilities** through available MCP tools. Pull **crm**
    (deal/customer context), **warehouse** (usage metrics, adoption trends), and
    **calls** (customer voice, recorded transcripts). For **calls**, fan out
    across every wired call source and merge. Any capability that resolves to
@@ -79,7 +74,7 @@ gap out loud, never fabricate).
 
 ## Stage 1: Positioning + competitive intel (concurrent)
 
-Fan out with `marsh fanout ... | marsh collect` (see `marsh-orchestration`); the
+Fan out with `marsh fanout ... | marsh collect` (see `marsh`); the
 orchestrator collects both results before merging.
 
 **`growth-marketing`** produces the positioning half of `positioning.md`:
@@ -146,7 +141,7 @@ Update `status.json` after all three complete.
 
 Input: all content from Stage 3. `ux-copywriter` checks:
 
-- Anti-slop across every piece (per `anti-slop`).
+- Anti-slop across every piece (per `writing-voice`).
 - Voice consistency with the positioning brief.
 - Cross-content consistency: blog and landing page tell the same story;
   enablement matches positioning.
@@ -213,7 +208,7 @@ Update `status.json`: `launch_ready: true/false`.
 ## Post-pipeline
 
 Present to the user: launch name, target date, readiness status, any blockers.
-All artifacts live in `.pi-agent/gtm/<launch-slug>/`. Two user touchpoints
+All artifacts live in `.scratch/gtm/<launch-slug>/`. Two user touchpoints
 total — the positioning gate (Stage 2) and this summary. Everything between is
 the machine.
 

@@ -9,7 +9,7 @@ agent owns this process and writes the plan. Specialists are optional, focused
 second opinions for an unresolved question; there is no default document crew.
 
 Read [product agreement](../deliver/references/product-agreement.md). That rule
-also applies under `deliver` and `build`: they do not silently waive user agreement.
+also applies under `deliver` and `deliver`: they do not silently waive user agreement.
 Honor existing approvals and explicit authorization for autonomous product choices.
 
 ## Shape and agree
@@ -19,7 +19,7 @@ compare materially different experiences and tradeoffs; ask only questions whose
 answers affect the product. Keep research proportional and label assumptions.
 Do not auto-expand scope because an adjacent change seems inexpensive.
 
-Write `.pi-agent/plan/<slug>/pr-faq.md`: user and situation, promised experience,
+Write `.scratch/plan/<slug>/pr-faq.md`: user and situation, promised experience,
 why this approach, how it works, non-goals, likely user questions, constraints,
 risks and assumptions. Do not invent customer quotes, validation or impact figures.
 Present the product choice and unresolved tradeoffs for agreement. If the user
@@ -48,5 +48,5 @@ it does not mean code, tests or release review have run. Preserve prior artifact
 and approvals when resuming. Changing the product promise reopens that decision.
 
 A plan-only request stops with the reviewable plan. With implementation already
-authorized, continue through `build`/`deliver` using these same artifacts, without
+authorized, continue through `deliver` using these same artifacts, without
 another document crew, redundant gate or invented duration estimate.

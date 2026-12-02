@@ -1,18 +1,10 @@
 ---
 name: writing-voice
-description: The house writing voice, direct, opinionated, concrete, and honest about risk. Auto-loads on any writing task. Use for drafting docs, Slack messages, board updates, LinkedIn posts, or talk tracks.
+description: House writing voice and anti-slop editorial pass — direct, opinionated, concrete, honest about risk, zero AI tells. Use for drafting docs, Slack messages, board updates, LinkedIn posts, talk tracks, or style reviews (not routine coding commentary or status reports).
 ---
 # writing-voice
 
-Write in the house voice: direct, opinionated, concrete, honest about risk.
-
-## Active output styles
-
-When a Pix output style is active, it controls conflicting rules about tone,
-register, sentence form, length, structure, formatting, and word choice. Keep
-the non-conflicting quality rules in this skill: factual accuracy, directness,
-concrete proof, and visible uncertainty and risk. A current explicit user request
-for another format wins for that response.
+Write in the house voice: direct, opinionated, concrete, honest about risk. Kill AI tells before they leave the context window.
 
 ## Core voice
 
@@ -34,17 +26,29 @@ for another format wins for that response.
 - Bullets are dense: each carries real information, no filler, no restatements of the heading.
 - Tables only for actual comparison data. Never for decoration.
 - Appendices for detail; keep the main narrative clean.
+- No horizontal rules (`---`, `***`, `___`) between sections; headers already separate sections.
 
-## Do not
+## Anti-slop: banned words and replacements
 
-- Soften positions. If the voice would say "we will," don't write "we aim to."
-- Add qualifiers it wouldn't use. "This is the non-negotiable" not "arguably one of the most important priorities."
-- Over-structure. No 5-level hierarchies. Keep it flat.
-- Strip personality. References and edge keep the voice. Don't sand them off.
-- Use em-dashes. Use commas, parentheticals, colons, periods.
-- Write "stakeholders." Name them. "CISOs and security teams" not "key stakeholders."
-- Open with throat-clearing. No "In today's rapidly evolving landscape." Just start.
-- Use banned words: leverage, utilize, delve, robust, seamless, comprehensive, streamline, unlock, elevate, supercharge, game-changing, paradigm, synergy, foster, cultivate, revolutionize.
+leverage->use, utilize->use, delve->explore, robust->solid, seamless->smooth,
+cutting-edge->modern, game-changing->significant, paradigm->approach,
+synergy->combined effect, stakeholder->[name the actual person or group],
+holistic->complete, revolutionize->change, empower->enable,
+comprehensive->thorough, streamline->simplify, harness->use, spearhead->lead,
+foster->build, cultivate->develop, innovative->new, transform->change,
+elevate->improve, unlock->enable, supercharge->accelerate,
+deep dive->close look, unpack->explain.
+
+## Anti-slop: banned patterns
+
+- **Structural metaphors that avoid saying the thing.** "Load-bearing", "the spine of", "the backbone of", "connective tissue": name what the thing actually does.
+- **Em-dashes.** Replace with commas, colons, semicolons, parentheticals, or a new sentence.
+- **Filler openers.** "In today's [anything]", "It's worth noting", "I'd be happy to", "Great question!", "Let me break this down:": delete and start with the content.
+- **Triple adjective stacks.** "Fast, reliable, and scalable": pick the one that matters and prove it.
+- **Passive voice when active works.** "The handler processed the request", not "the request was handled."
+- **Same-start lists.** Vary sentence openings in bullet lists.
+- **Softened positions or qualifiers.** "We will" not "we aim to"; "non-negotiable" not "arguably one of the most important priorities."
+- **Over-structuring.** Keep hierarchies flat (no 5-level nesting).
 
 ## Register variations
 
@@ -54,8 +58,8 @@ for another format wins for that response.
 
 **Talk tracks.** Oral connectors at sentence starts: "So," "Now," "But," "And here's the thing:" Rhetorical questions pivot attention: "Why am I telling you this?" Plant callbacks early ("hold those three words") and pay them off later. Narrate anecdotes with setup/tension/resolution over three to five sentences; don't compress to a summary. Self-interruptions and riffs are intentional, not mistakes. Dry humor as throwaway parentheticals. Ideas flow across slides, not within them.
 
-**LinkedIn.** Open with genuine excitement, slightly informal. Name actual products people are using. Parenthetical asides mid-sentence. Trails off with "etc." when the list could go on. Add your own POV beyond the announcement, not just a summary. No numbered lists (rewrite as prose). Roadmap tease casually in parentheses. Closes with "As always, more coming soon..."
+**LinkedIn / announcements.** Open with genuine excitement, slightly informal. Start with what shipped, never "I'm excited to share" / "Thrilled to announce" / "Here's what makes this different:". Name actual products people are using. Parenthetical asides mid-sentence. Rewrite numbered lists as flowing prose. Collapse opener-body-CTA templates into one flowing thought. Delete hashtag clusters (keep at most one). Add your own POV beyond the announcement. Closes naturally.
 
-## The bar
+## The bar test
 
-Read it back. Would you put your name on it? Would you send it to your CEO, your board, your engineering org without editing a word? If it sounds like a committee or a chatbot wrote it, rewrite it.
+Read it back in one full pass, flag every violation, and rewrite in one pass. Would you say every sentence to a smart friend at a bar? Would you send it to your CEO, your board, or your engineering org without editing a word? If it sounds like a committee or a chatbot wrote it, cut or rewrite it. When reviewing a diff with `code-review`, apply these rules to comments and commit messages too.

@@ -34,12 +34,12 @@ uncertain. Missing observations remain unknown: never substitute an environment
 variable, requested configuration, or self-report as proof.
 
 Prove identity from assistant response metadata in the child's `--mode json`
-output (see `marsh-orchestration`): assistant messages carry `provider` and `model`. Compare the
+output (see `marsh`): assistant messages carry `provider` and `model`. Compare the
 reviewer's observed vendor to every implementation author's observed vendor, not
 the orchestrator's vendor alone. Never accept self-report or requested model as
 proof. A gateway or local runner is not itself the model vendor; resolve the
 observed model's vendor from catalog evidence, or mark it unknown.
-An explicit user/task model wins, then the optional role roster (see `marsh-orchestration`).
+An explicit user/task model wins, then the optional role roster (see `marsh`).
 There is no hardcoded model table or silent model fallback in this workflow.
 Same-vendor or unknown identity is a review blocker: use an authorized configured
 cross-vendor binding, or report the missing capability without calling it reviewed.

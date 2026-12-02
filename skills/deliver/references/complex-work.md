@@ -18,7 +18,6 @@ and owned output. Choose a role because it can resolve a concrete question:
 Independent investigations may run concurrently. Do not schedule extra roles to
 make a small change look rigorous; do not omit a needed role to keep it "bounded".
 
-
 ## Parallel units, not manufactured handoffs
 
 When useful, decompose independently testable outcomes with owned callers. Each
@@ -35,7 +34,7 @@ Do not shard a bounded one-unit change just to create handoffs. When there reall
 are independent units, identify the full dependency DAG, including shared-file
 conflicts. Independent units are PARALLEL BY DEFAULT: a shared working tree is
 never a reason to serialize. Launch the whole ready wave in one
-`marsh split ... | marsh join` (see `marsh-orchestration`); each unit gets a
+`marsh split ... | marsh join` (see `marsh`); each unit gets a
 private fork of the same snapshot. Serialize only a real dependency edge or
 file-conflict edge. Join returns patches and does not apply them: inspect each,
 then integrate the intended patches yourself, committing only when authorized.

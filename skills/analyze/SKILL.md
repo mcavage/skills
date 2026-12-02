@@ -3,11 +3,6 @@ name: analyze
 description: Strategic analysis (financial model, legal review, market sizing, build/buy/partner, pricing, or decision one-pager). Use for "model the economics of X", "review this contract", or "build vs buy X".
 ---
 
-> **Runtime:** this Kit uses marsh, not the legacy Pix launcher or subagent
-> API. Load `marsh-orchestration` for executable delegation/composition forms.
-> Historical task/chain/repair-packet outputs describe work orders only; do not
-> invoke old Pix lifecycle commands or assume memory/business MCP is installed.
-
 # analyze
 
 Produce decision-ready documents. The user reads the output and makes the call.
@@ -16,12 +11,12 @@ here's the ask.
 
 Orchestrate directly for 1-2 roles in sequence. For Task 4 (build/buy/partner),
 three roles run at once: start them in one `marsh fanout ... | marsh collect`
-(see `marsh-orchestration`) and collect before synthesizing.
+(see `marsh`) and collect before synthesizing.
 
 ## Data sources and fallback
 
 This skill names **capabilities**, not vendors. Resolve each through
-`capability-routing`, which reads `capabilities.json` and either pulls from the
+available MCP tools, which reads `capabilities.json` and either pulls from the
 wired provider(s) or tells you it is `none`. `warehouse` (usage, pricing, and
 revenue metrics), `crm` (deal and pipeline history), and `calls` (call
 transcripts) are private capabilities: in the default public profile they
@@ -31,7 +26,7 @@ resolve to `none`, so most runs take the degraded path unless the user wires the
 analysis. When a pull spans 2+ capabilities (deals, then per-deal usage and
 transcripts), batch independent pulls together rather than serializing them.
 When a capability lists several providers, fan out across all wired providers via
-`capability-routing` and merge/dedupe; the same record often lands in more than
+available MCP tools and merge/dedupe; the same record often lands in more than
 one system.
 
 **Degraded path** (a capability resolves to `none`): say "no [capability] wired,
@@ -41,7 +36,7 @@ repo, and assumptions flagged explicitly. Never pretend to have data you don't.
 
 ## Disk discipline
 
-All artifacts live under `.pi-agent/strategy/<topic-slug>/`. On start, check for
+All artifacts live under `.scratch/strategy/<topic-slug>/`. On start, check for
 `status.json`: if it exists, resume from the current stage; update it on every
 transition. Single-pass tasks (1-3, 5-6) need no tracker: write the output file
 and return.
@@ -93,7 +88,7 @@ Output: `legal-review.md`
 
 Stage 1 (deep): pull usage data that sizes the addressable market from
 `warehouse`; pull category mentions from `calls` if wired (fan out across every
-wired provider via `capability-routing` and merge/dedupe). Fallback: public
+wired provider via available MCP tools and merge/dedupe). Fallback: public
 analyst reports and web research via `marsh fanout`.
 
 Stage 2 (concurrent): finance-analyst produces TAM/SAM/SOM with methodology; a
