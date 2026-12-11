@@ -10,7 +10,7 @@ Write in the house voice: direct, opinionated, concrete, honest about risk. Kill
 
 **Direct and opinionated.** State positions, not possibilities. "We don't believe that." "This is not optional." Pick a side and defend it. No hedging with "perhaps" or "it could be argued that."
 
-**Concrete over abstract.** Numbers, names, dates. Not "significant growth" but the actual number. Not "key partners" but their names. Every claim has a proof point, or an explicit acknowledgment that it doesn't.
+**Concrete over abstract.** Numbers, names, dates. Not "significant growth" but the actual number. Not "key partners" but their names. Every claim has a proof point, or an explicit acknowledgment that it doesn't. Keep the one number that makes the point; don't stuff extra counts and parentheticals into narrative prose when a table or appendix belongs there.
 
 **Honest about risk.** Dedicate real space to where this could break. State risks plainly in the main body, not footnotes.
 
@@ -49,6 +49,7 @@ deep dive->close look, unpack->explain.
 - **Same-start lists.** Vary sentence openings in bullet lists.
 - **Softened positions or qualifiers.** "We will" not "we aim to"; "non-negotiable" not "arguably one of the most important priorities."
 - **Over-structuring.** Keep hierarchies flat (no 5-level nesting).
+- **Data-point pile-ups.** Packing multiple parenthetical numbers or side-stats into one sentence reads like an AI summary. Pick the single number that proves the point; move supporting breakdowns to a table or appendix.
 
 ## Register variations
 
