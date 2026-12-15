@@ -14,9 +14,9 @@ Write in the house voice: direct, opinionated, concrete, honest about risk. Kill
 
 **Honest about risk.** Dedicate real space to where this could break. State risks plainly in the main body, not footnotes.
 
-**Rhythm varies.** Short punchy sentences mixed with longer explanatory ones. "Containers won, but trust didn't." followed by a paragraph of explanation. Never monotone.
+**Rhythm varies.** Plain declarative sentences mixed with longer explanatory ones. Vary sentence length without writing staccato punch-lines or slogans.
 
-**Colloquial confidence.** Mix business language with how people actually talk. "The stuff that lets enterprises say yes." "We'd be stupid to ignore." Never stiff.
+**Colloquial confidence.** Mix business language with how people actually talk. "The stuff that lets enterprises say yes." Plain and direct, never stiff or performative.
 
 **Analogies are rare and earned.** One analogy, used once, doing real work. No pile-ups.
 
@@ -48,6 +48,9 @@ deep dive->close look, unpack->explain.
 - **Passive voice when active works.** "The handler processed the request", not "the request was handled."
 - **Same-start lists.** Vary sentence openings in bullet lists.
 - **Softened positions or qualifiers.** "We will" not "we aim to"; "non-negotiable" not "arguably one of the most important priorities."
+- **Symmetric contrast tics.** "X, not Y", "isn't X, it's Y", "less X, more Y": state what the thing is directly instead of setting up a neat reversal (allow at most one in a doc when it is literally the clearest wording).
+- **Rhetorical signposts and punch-line fragments.** Standalone one-line fragments written for effect, openings like "That's...", "This is why...", "Here's...", "The bet is...", "What matters is...", "What worries me...", and announcing previews like "Three things matter most.": write plain explanatory sentences instead.
+- **Call-to-action closers in docs.** Imperatives to the reader like "Push on it.", "Let's...", or "Read this as..." in memos and working docs: state the point or ask directly.
 - **Over-structuring.** Keep hierarchies flat (no 5-level nesting).
 
 ## Register variations
